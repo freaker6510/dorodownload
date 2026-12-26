@@ -1,4 +1,4 @@
-﻿dorodownload 3.9    Windows x64
+﻿dorodownload 3.9.1    Windows x64
 
 解压整个文件夹，双击「dorodownload.exe」。请保留同目录的 app.ps1、app.ico 和 bin 文件夹。
 程序使用 Windows PowerShell 5.1、.NET Framework 4.8 和 Microsoft Edge WebView2 运行时。

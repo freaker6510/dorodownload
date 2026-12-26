@@ -5,8 +5,8 @@ using System.Diagnostics;
 using System.Windows.Forms;
 [assembly:System.Reflection.AssemblyTitle("dorodownload")]
 [assembly:System.Reflection.AssemblyProduct("dorodownload")]
-[assembly:System.Reflection.AssemblyVersion("3.9.0.0")]
-[assembly:System.Reflection.AssemblyFileVersion("3.9.0.0")]
+[assembly:System.Reflection.AssemblyVersion("3.9.1.0")]
+[assembly:System.Reflection.AssemblyFileVersion("3.9.1.0")]
 class Entry {
  [STAThread] static void Main(){
  string dir=AppDomain.CurrentDomain.BaseDirectory;
@@ -17,11 +17,3 @@ class Entry {
  }catch(Exception e){MessageBox.Show(e.Message);}
  }
 }
-
-
-
-
-
-
-
-

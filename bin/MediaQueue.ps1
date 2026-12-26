@@ -29,6 +29,8 @@ function Update-Checks {
  $count=$chapters.CheckedItems.Count
  $ready=@($chapters.CheckedItems | Where-Object {$_.Tag.State -in '待选择','网页待核验'}).Count
  $summary.Text="已勾选 $count / $($chapters.Items.Count) 集     ·     可排队 $ready 集     ·     受限 $($count-$ready) 集"
+ if($completedDirectory -and !$ready){Show-CompletedDirectoryAction $completedDirectory;return}
+ if($ready){$script:completedDirectory=$null}
  $go.Enabled=$ready -gt 0
  $go.Text=if($ready){"下载选中  ($ready)"}elseif($count){'选中集数受限'}else{'请勾选集数'}
  $script:offerLogin=!$ready -and !$f.IsLoggedIn -and @($chapters.CheckedItems | Where-Object {$_.Tag.State -in '需登录','需大会员'}).Count -gt 0
@@ -113,6 +115,7 @@ function End-Queue([bool]$pause){
  }else{
   $status.Text="队列结束    ·    完成 $queueGood 集    ·    失败 $queueFailures 集    ·    跳过 $queueSkipped 集"
   if($queueFailures){$go.Text='重试未完成集数'}
+  elseif($queueGood -gt 0){Show-CompletedDirectoryAction $queueCompletedDirectory}
  }
  Save-QueueState
 }
@@ -142,6 +145,7 @@ function Next-Chapter {
 function Start-ChapterQueue {
  $script:queueRows=@($chapters.CheckedItems | Where-Object {$_.Tag.State -in '待选择','网页待核验'})
  if(!$queueRows.Count){Update-Checks;return}
+ $script:queueCompletedDirectory=$null
  $script:queueSkipped=$chapters.CheckedItems.Count-$queueRows.Count
  $script:queuePos=0
  $script:queueGood=0
@@ -162,6 +166,7 @@ function Finish-Chapter {
  if($bar.Value -eq $bar.Maximum -and $job.ExitCode -eq 0){
   Set-RowResult $row '已完成' '#007569'
   $row.Checked=$false
+  $script:queueCompletedDirectory=$jobDirectory
   $script:queueGood++
  }else{
   Set-RowResult $row '下载失败' '#A04C12'

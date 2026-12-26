@@ -41,6 +41,7 @@ namespace Shiying.UI {
    else Art.Box(g,bg,1,1,Width-2,Height-2,9*z,edge,z);
    string icon=main&&Text.StartsWith("暂停")?"pause":Glyph;
    if(main&&Text.Contains("登录"))icon="profile";
+   if(main&&Text=="打开目录")icon="folder";
    if(main&&Text.StartsWith("取消"))icon=""; 
    if(choice)icon=Text.StartsWith("MP4")?"video":"audio";
    int iw=S(main?20:18),gap=icon==""?0:iw+S(7),arrow=auth?S(20):0;
@@ -201,6 +202,3 @@ namespace Shiying.UI {
   protected override void Dispose(bool disposing){if(disposing){caption.Dispose();badge.Dispose();rows.Dispose();}base.Dispose(disposing);}
  }
 }
-
-
-

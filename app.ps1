@@ -160,7 +160,7 @@ function Confirm-BiliLogin([string[]]$rows){
  $f.SetBiliUpload($true,($result.data.vipStatus -eq 1))
  $importLogin.Text="普通投稿视频    /    $kind · 重新导入…"
  $log.Clear()
- if(!$last.pending){$go.Text='开始下载'}
+ if(!$last.pending -and !$completedDirectory){$go.Text='开始下载'}
  $status.Text="普通投稿视频已登录 · $kind。电影使用内置影片账号。"
  }catch{
  $reason=$_.Exception.Message
@@ -199,11 +199,17 @@ $importLogin.Add_Click({
  }
  $dialog.Dispose()
 })
+$script:completedDirectory=$null
+function Show-CompletedDirectoryAction([string]$directory){
+ $script:completedDirectory=$directory
+ $go.Text='打开目录'
+ $go.Enabled=$true
+}
 $probe.Add_Click({
  try{
   if(!$f.Info){$f.Schedule()}
   Start-Video $true
- }catch{$status.Text=$_.Exception.Message}
+ }catch{$status.Text=$_.Exception.Message}finally{if(!$timer.Enabled -and $completedDirectory){Show-CompletedDirectoryAction $completedDirectory}}
 })
 $paste.Add_Click({
  try{
@@ -227,6 +233,7 @@ $f.AcceptButton=$probe
 $timer=New-Object Windows.Forms.Timer
 $url.Add_TextChanged({
  if(!$timer.Enabled){
+  $script:completedDirectory=$null
   Reset-Chapters
   Set-TransferProgress 0
   $log.Clear()
@@ -396,6 +403,7 @@ function Start-Video([bool]$analyze=$false,[string]$chapterUrl='') {
   }
   throw
  }
+ $script:jobDirectory=$dir
  $null=$script:job.Handle
  Set-TransferProgress 0
  $status.Text=if($analyze){"正在获取 $site 视频信息…"}elseif($film){Format-TransferStatus $transfer}elseif($audioOnly){'音频下载    ·    正在连接…'}else{'视频下载    ·    正在连接…'}
@@ -407,7 +415,7 @@ function Start-Video([bool]$analyze=$false,[string]$chapterUrl='') {
  $timer.Start()
 }
 $go.Add_Click({try{
- if($timer.Enabled){Pause-Task}elseif($hasChapters -and $offerLogin){Show-FilmAccount 'login'}elseif($hasChapters){Start-ChapterQueue}else{Start-Video}
+ if($timer.Enabled){Pause-Task}elseif($completedDirectory){Invoke-Item -LiteralPath $completedDirectory}elseif($hasChapters -and $offerLogin){Show-FilmAccount 'login'}elseif($hasChapters){Start-ChapterQueue}else{Start-Video}
 }catch{$status.Text=$_.Exception.Message}})
 $timer.Add_Tick({
  $done=$job.HasExited
@@ -477,7 +485,7 @@ $timer.Add_Tick({
    $status.Text="${finishedType}下载完成    ·    $(Format-MediaSize $written.Length)    ·    点击「打开目录」查看"
    $log.Text=(@($filmText,$written.Name) | Where-Object {$_}) -join [Environment]::NewLine
   }
-  $go.Text='开始下载'
+  if(!$runningQueue -and !$preview){Show-CompletedDirectoryAction $jobDirectory}
   Save-Task $false
  }
  elseif($film){
@@ -499,6 +507,7 @@ $timer.Add_Tick({
   }
  }
  if($runningQueue){Finish-Chapter}
+ elseif($completedDirectory){Show-CompletedDirectoryAction $completedDirectory}
  if($closing){$f.Close()}
  }
 })
@@ -528,8 +537,3 @@ if($Test){
  })
  [void]$f.ShowDialog()
 }
-
-
-
-
-

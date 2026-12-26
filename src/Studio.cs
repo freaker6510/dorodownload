@@ -46,7 +46,7 @@ namespace Shiying.UI {
    bin=dir;
    AutoScaleMode=AutoScaleMode.None;DoubleBuffered=true;ResizeRedraw=true;
    BackColor=Art.Paper;ForeColor=Art.Ink;Icon=new Icon(appIcon);
-   Text="dorodownload 3.9    ·    视频与音频下载";StartPosition=FormStartPosition.CenterScreen;
+   Text="dorodownload 3.9.1    ·    视频与音频下载";StartPosition=FormStartPosition.CenterScreen;
    var screen=Screen.PrimaryScreen.WorkingArea;
    using(var g=CreateGraphics())z=Math.Max(.8f,Math.Min(g.DpiX/96f,Math.Min((screen.Width-40)/780f,(screen.Height-56)/545f)));
    normal=Art.Font(14*z);Font=normal;brand=Art.Font(24*z,true);heading=Art.Font(17*z,true);
@@ -269,7 +269,7 @@ namespace Shiying.UI {
     Art.Sparkle(g,star+S(19),S(45),S(5),Art.C(0xF1B8DA));
    }
    Art.Type(g,"dorodownload",brand,Art.Ink,new Rectangle(S(77),0,S(193),header.Height));
-   Art.Box(g,Art.Sky,S(264),S(24),S(42),S(24),S(7));Art.Center(g,"3.9",tiny,Art.Deep,S(264),S(24),S(42),S(24));
+   Art.Box(g,Art.Sky,S(264),S(24),S(48),S(24),S(7));Art.Center(g,"3.9.1",tiny,Art.Deep,S(264),S(24),S(48),S(24));
    Art.Line(g,Art.Edge,S(320),S(26),S(320),S(46));
    Art.Type(g,"哔哩哔哩    /    YouTube    /    X",small,Art.Sub,new Rectangle(S(335),0,S(236),header.Height));
    Art.Line(g,Art.Edge,0,header.Height-1,w,header.Height-1);
@@ -377,12 +377,3 @@ namespace Shiying.UI {
   }
  }
 }
-
-
-
-
-
-
-
-
-
