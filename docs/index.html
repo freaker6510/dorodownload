@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="dorodownload 是一个支持链接预览、番剧选集和音视频下载的开源 Windows 工具。">
+<title>dorodownload · Windows 视频与音频下载</title>
+<style>
+:root{color-scheme:light;--ink:#32213e;--muted:#705b7c;--purple:#7941aa;--line:#eadcf0;--paper:#fffafd}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 "Microsoft YaHei UI",system-ui,sans-serif}a{color:inherit}main,nav,footer{width:min(1120px,calc(100% - 44px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}nav a{text-decoration:none;font-weight:750}nav .repo{font-size:.9rem;color:var(--purple)}
+.hero{background:radial-gradient(ellipse at 8% 0%,#ffd8ed 0,transparent 55%),linear-gradient(128deg,#fff2fa,#f0e4ff);border-block:1px solid var(--line)}
+.hero-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(46px,8vw,94px) 0}
+.kicker{font-size:.8rem;letter-spacing:.12em;font-weight:800;color:#7c4b91}
+h1{font-size:clamp(2.35rem,5.2vw,4.2rem);line-height:1;letter-spacing:-.055em;margin:.4em 0 .36em;overflow-wrap:anywhere}
+.lead{font-size:clamp(1rem,2vw,1.25rem);color:var(--muted);max-width:29em;margin:0 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}.button{border:1px solid #ddc7ea;border-radius:11px;display:inline-flex;padding:11px 17px;background:#fff7fd;text-decoration:none;font-weight:750}.button.primary{background:#743ea3;color:white;border-color:#743ea3}.button:hover{filter:brightness(.94)}
+figure{margin:0;overflow:hidden;border:1px solid #e0c8ec;border-radius:17px;background:white;box-shadow:0 20px 48px #59367d24}figure img{display:block;width:100%;height:auto}figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
+section{padding:52px 0}h2{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.2;margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:.9rem}a:focus-visible{outline:3px solid #a76ac8;outline-offset:4px}
+@media(max-width:760px){.hero-inner,.cards{grid-template-columns:1fr}.hero-inner{padding:40px 0}.lead{max-width:38em}section{padding:34px 0}}
+</style>
+</head>
+<body>
+<nav aria-label="项目导航"><a href="./">dorodownload</a><a class="repo" href="https://github.com/freaker6510/dorodownload">GitHub 源码 ↗</a></nav>
+<div class="hero"><main class="hero-inner">
+<div><div class="kicker">WINDOWS · 开源</div><h1>dorodownload</h1><p class="lead">粘贴视频链接，先看封面和标题，再选集数、画质或音频格式。</p>
+<div class="actions"><a class="button primary" href="https://github.com/freaker6510/dorodownload">查看源码</a><a class="button" href="https://github.com/freaker6510/dorodownload#从源码构建">从源码构建</a></div></div>
+<figure><img src="screenshot.png" alt="dorodownload Windows 客户端，包含链接输入、下载选项和猫耳吉祥物" width="936" height="708"><figcaption>Windows 客户端 · 源码版界面</figcaption></figure>
+</main></div>
+<main><section aria-labelledby="features"><h2 id="features">从链接到文件</h2><div class="cards">
+<article class="card"><h3>粘贴就能预览</h3><p>支持 B 站、YouTube 和 X。预览标题、封面，并打开原视频页面。</p></article>
+<article class="card"><h3>番剧批量选集</h3><p>选择想保存的集数，按队列下载，暂停后可以继续。</p></article>
+<article class="card"><h3>视频或音频</h3><p>按需选择 MP4、M4A、WAV，或较小的 96 kbps MP3。</p></article>
+</div></section></main>
+<footer>dorodownload · MIT 许可 · <a href="https://github.com/freaker6510/dorodownload/issues">反馈问题</a></footer>
+</body></html>

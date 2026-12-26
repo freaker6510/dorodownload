@@ -1,0 +1,10 @@
+*.exe
+*.dll
+*.ico
+*.dat
+*.part
+*.log
+*.before*
+*.new*
+test.json
+.vs/
